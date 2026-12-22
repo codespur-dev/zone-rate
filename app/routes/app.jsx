@@ -14,7 +14,10 @@ export default function App() {
   const { apiKey } = useLoaderData();
 
   return (
-    <AppProvider embedded apiKey={apiKey}>
+    <AppProvider
+      apiKey={apiKey}
+      polarisUrl="https://cdn.shopify.com/shopifycloud/polaris-1.js"
+    >
       <s-app-nav>
         <s-link href="/app">Rates</s-link>
         <s-link href="/app/zones">Zones Upload</s-link>

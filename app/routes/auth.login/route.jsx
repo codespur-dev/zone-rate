@@ -1,4 +1,3 @@
-import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { useLoaderData } from "react-router";
 import { login } from "../../shopify.server";
 import { loginErrorMessage } from "./error.server";
@@ -21,15 +20,10 @@ export default function Auth() {
   const { errors } = useLoaderData();
 
   return (
-    <AppProvider embedded={false}>
-      <s-page>
-        <s-section heading="Log in">
-          <s-paragraph>
-            Install or open this app from Shopify Admin to continue.
-          </s-paragraph>
-          {errors.shop && <s-banner tone="critical">{errors.shop}</s-banner>}
-        </s-section>
-      </s-page>
-    </AppProvider>
+    <main>
+      <h1>Log in</h1>
+      <p>Install or open this app from Shopify Admin to continue.</p>
+      {errors.shop && <p role="alert">{errors.shop}</p>}
+    </main>
   );
 }
